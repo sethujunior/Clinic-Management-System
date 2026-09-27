@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediClinic | My Patients</title>
+    <link rel="stylesheet" href="css/doctorPatient.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>MediClinic</h2>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="doctorDashboard.html">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="doctorAppointments.html">My Appointments</a>
+            </li>
+
+            <li class="active">
+                <a href="doctorPatient.html">My Patients</a>
+            </li>
+
+            <li>
+                <a href="doctorPrescriptions.html">Prescriptions</a>
+            </li>
+
+            <li>
+                <a href="doctorMedication.html">Medication</a>
+            </li>
+
+        </ul>
+
+        <a href="#" class="logout" onclick="logout(); return false;">
+            Logout
+        </a>
+
+    </aside>
+
+    <div class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>My Patients</h1>
+                <p>View patients assigned to you.</p>
+            </div>
+
+            <div class="profile">
+                <span class="badge">Doctor</span>
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <!-- PAGE HEADER -->
+
+            <section class="page-header">
+
+                <div>
+                    <h2>Patient Records</h2>
+                    <p>View your patients and their contact information.</p>
+                </div>
+
+                <div class="patient-count">
+                    <strong id="patientCount">0</strong>
+                    <span>Total Patients</span>
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH -->
+
+            <section class="card">
+
+                <div class="search-area">
+
+                    <div>
+                        <h2>Patients</h2>
+                        <p>Search through your patients.</p>
+                    </div>
+
+                    <div class="search-box">
+
+                        <input type="text" id="patientSearch" placeholder="Search patient...">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PATIENT TABLE -->
+
+            <section class="card">
+
+                <div class="card-header">
+                    <h2>Patient List</h2>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Patient</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Last Visit</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="patientTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <script src="js/doctorPatients.js"></script>
+    <script src="js/logout.js"></script>
+
+</body>
+
+</html>

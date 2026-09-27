@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediClinic | Prescriptions</title>
+
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/patient.css">
+  <link rel="stylesheet" href="css/prescriptions.css">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>MediClinic</h2>
+    </div>
+
+    <ul>
+
+      <li>
+        <a href="patientDashboard.html">Dashboard</a>
+      </li>
+
+      <li>
+        <a href="bookAppointment.html">Book Appointment</a>
+      </li>
+
+      <li>
+        <a href="myAppointments.html">My Appointments</a>
+      </li>
+
+      <li class="active">
+        <a href="prescriptions.html">Prescriptions</a>
+      </li>
+
+      <li>
+        <a href="patientProfile.html">My Profile</a>
+      </li>
+
+    </ul>
+
+    <a href="#" class="logout" onclick="logout(); return false;">
+      Logout
+    </a>
+  </aside>
+
+
+  <div class="main">
+
+    <header class="topbar">
+
+      <div>
+        <h1>My Prescriptions</h1>
+        <p>View medications prescribed to you by your doctors.</p>
+      </div>
+
+      <div class="profile">
+        <span class="badge">Patient</span>
+      </div>
+
+    </header>
+
+
+    <div class="prescriptions-container">
+
+      <!-- MY PRESCRIPTIONS -->
+
+      <section class="page-heading">
+
+        <div>
+          <h2>My Prescriptions</h2>
+          <p>Medications prescribed to you by your doctors.</p>
+        </div>
+
+      </section>
+
+
+      <!-- JS WILL ADD PRESCRIPTION CARDS HERE -->
+
+      <div id="currentPrescriptions"></div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+    </footer>
+
+  </div>
+
+  <script src="js/prescriptions.js"></script>
+  <script src="js/logout.js"></script>
+
+</body>
+
+</html>

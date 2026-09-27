@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediClinic | Doctor Appointments</title>
+    <link rel="stylesheet" href="css/doctorAppointments.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>MediClinic</h2>
+        </div>
+
+        <ul>
+            <li>
+                <a href="doctorDashboard.html">Dashboard</a>
+            </li>
+
+            <li class="active">
+                <a href="doctorAppointments.html">My Appointments</a>
+            </li>
+
+            <li>
+                <a href="doctorPatient.html">My Patients</a>
+            </li>
+
+            <li>
+                <a href="doctorPrescriptions.html">Prescriptions</a>
+            </li>
+            <li>
+                <a href="doctorMedication.html">Medication</a>
+            </li>
+        </ul>
+
+        <a href="#" class="logout" onclick="logout(); return false;">
+            Logout
+        </a>
+
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div>
+                <h1>My Appointments</h1>
+                <p>View and manage your scheduled appointments.</p>
+            </div>
+
+            <div class="profile">
+                <span class="badge">Doctor</span>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- PAGE HEADER -->
+            <section class="page-header">
+                <div>
+                    <h2>Appointments</h2>
+                    <p>Keep track of your upcoming and completed appointments.</p>
+                </div>
+
+                <div class="appointment-count">
+                    <strong id="totalCount">0</strong>
+                    <span>Total Appointments</span>
+                </div>
+            </section>
+
+            <!-- APPOINTMENTS TABLE -->
+            <section class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Appointment Schedule</h2>
+                        <p>All appointments assigned to you.</p>
+                    </div>
+
+                    <span class="total" id="totalAppointments">
+                        0 Appointments
+                    </span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Patient</th>
+                                <th>Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="appointmentsTableBody"> </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- APPOINTMENT INFORMATION -->
+            <section class="information-card">
+                <div>
+                    <h3>Appointment Management</h3>
+                    <p>
+                        Manage appointment statuses and view your assigned patients.
+                    </p>
+                </div>
+
+                <a href="doctorPatient.html">View My Patients</a>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/doctorAppointments.js"></script>
+    <script src="js/logout.js"></script>
+</body>
+
+</html>

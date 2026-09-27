@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediClinic - My Appointments</title>
+
+  <link rel="stylesheet" href="css/appointments.css">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>MediClinic</h2>
+    </div>
+
+    <ul>
+      <li><a href="patientDashboard.html">Dashboard</a></li>
+      <li><a href="bookAppointment.html">Book Appointment</a></li>
+      <li class="active"><a href="myAppointments.html">My Appointments</a></li>
+      <li><a href="prescriptions.html">Prescriptions</a></li>
+      <li><a href="patientProfile.html">My Profile</a></li>
+    </ul>
+
+    <a href="#" class="logout" onclick="logout(); return false;">
+      Logout
+    </a>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>My Appointments</h1>
+        <p>View and manage your scheduled appointments.</p>
+      </div>
+
+      <span class="badge">Patient</span>
+    </header>
+
+    <div class="appointments-container">
+
+      <div class="page-header">
+        <div>
+          <h2>Scheduled Appointments</h2>
+          <p>Your pending and approved appointments.</p>
+        </div>
+
+        <a href="bookAppointment.html" class="book-btn">Book Appointment</a>
+      </div>
+
+      <div id="upcomingAppointments"></div>
+
+
+      <div class="page-header past-header">
+        <div>
+          <h2>Past Appointments</h2>
+          <p>Your completed and cancelled appointments.</p>
+        </div>
+      </div>
+
+      <div id="pastAppointments"></div>
+
+    </div>
+
+  </div>
+  <!-- Appointment Details Modal -->
+  <div id="appointmentModal" class="modal">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2>Appointment Details</h2>
+        <button class="close-modal" onclick="closeAppointmentModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="modal-field">
+          <span>Doctor</span>
+          <strong id="modalDoctor">-</strong>
+        </div>
+
+        <div class="modal-row">
+          <div class="modal-field">
+            <span>Date</span>
+            <strong id="modalDate">-</strong>
+          </div>
+
+          <div class="modal-field">
+            <span>Time</span>
+            <strong id="modalTime">-</strong>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <span>Description</span>
+          <strong id="modalDescription">-</strong>
+        </div>
+
+        <div class="modal-field">
+          <span>Status</span>
+          <strong id="modalStatus" class="status">-</strong>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-close-btn" onclick="closeAppointmentModal()">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/myAppointments.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+
+</html>

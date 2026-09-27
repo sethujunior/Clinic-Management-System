@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediClinic | Medication</title>
+
+    <link rel="stylesheet" href="css/doctorMedication.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>MediClinic</h2>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="doctorDashboard.html">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="doctorAppointments.html">My Appointments</a>
+            </li>
+
+            <li>
+                <a href="doctorPatient.html">My Patients</a>
+            </li>
+
+            <li>
+                <a href="doctorPrescriptions.html">Prescriptions</a>
+            </li>
+
+            <li class="active">
+                <a href="doctorMedication.html">Medication</a>
+            </li>
+
+        </ul>
+
+        <a href="#" class="logout" onclick="logout(); return false;">
+            Logout</a>
+
+    </aside>
+
+
+    <div class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Medication</h1>
+
+                <p>
+                    View available medications and their current stock status.
+                </p>
+            </div>
+
+            <div class="profile">
+                <span class="badge">Doctor</span>
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- MEDICATION OVERVIEW -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h2 id="totalMedications">0</h2>
+                    <p>Total Medications</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="availableMedications">0</h2>
+                    <p>Available</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="lowStockMedications">0</h2>
+                    <p>Low Stock</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="outOfStockMedications">0</h2>
+                    <p>Out of Stock</p>
+                </div>
+
+            </section>
+
+
+            <!-- MEDICATION LIST -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Medication List</h2>
+
+                        <p>
+                            View medications currently registered in the system.
+                        </p>
+                    </div>
+
+
+                    <div class="search-box">
+
+                        <input type="text" id="searchMedication" placeholder="Search medication...">
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Stock Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="medicationTableBody">
+
+                            <!-- Medications loaded from backend -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/doctorMedication.js"></script>
+    <script src="js/logout.js"></script>
+
+</body>
+
+</html>

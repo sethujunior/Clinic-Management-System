@@ -1,0 +1,65 @@
+/* =========================
+PATIENT THEME
+========================= */
+
+.sidebar {
+
+    background: #0f1f3d;
+
+}
+
+.badge {
+
+    background: #2563eb;
+
+}
+
+.stat-card {
+
+    border-top: 5px solid #2563eb;
+
+}
+
+.status {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+}
+
+.quick-actions a {
+
+    background: #2563eb;
+
+}
+
+.quick-actions a:hover {
+
+    background: #1d4ed8;
+
+}
+
+.card h2 {
+
+    color: #0f1f3d;
+
+}
+
+.sidebar a:hover {
+
+    color: white;
+
+}
+
+.sidebar .active {
+
+    background: #2563eb;
+
+}
+
+.logo h2 {
+
+    color: white;
+
+}

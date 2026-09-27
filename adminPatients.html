@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediClinic | Patients</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/adminDashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-name">MediClinic</div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="adminDashboard.html" class="nav-item">
+                Dashboard
+            </a>
+
+            <a href="adminPatients.html" class="nav-item active">
+                Patients
+            </a>
+
+            <a href="adminDoctors.html" class="nav-item">
+                Doctors
+            </a>
+
+            <a href="adminAppointments.html" class="nav-item">
+                Appointments
+            </a>
+
+            <a href="adminMedications.html" class="nav-item">
+                Medications
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="#" class="signout-btn" onclick="logout(); return false;">
+                Sign out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+                Patients
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="topbar-badge">
+                    Admin
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="page-content">
+
+            <div class="card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span>Registered Patients</span>
+                    </div>
+
+                </div>
+
+
+                <table class="data-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="patientsTableBody">
+
+                        <!-- Patients loaded from backend -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/adminPatients.js"></script>
+    <script src="js/logout.js"></script>
+
+</body>
+
+</html>

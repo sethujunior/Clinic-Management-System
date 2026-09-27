@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediClinic | My Profile</title>
+
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/patient.css">
+    <link rel="stylesheet" href="css/patientProfile.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>MediClinic</h2>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="PatientDashboard.html">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="bookAppointment.html">Book Appointment</a>
+            </li>
+
+            <li>
+                <a href="myAppointments.html">My Appointments</a>
+            </li>
+
+            <li>
+                <a href="prescriptions.html">Prescriptions</a>
+            </li>
+
+            <li class="active">
+                <a href="patientProfile.html">My Profile</a>
+            </li>
+
+        </ul>
+
+        <a href="#" class="logout" onclick="logout(); return false;">
+            Logout
+        </a>
+
+    </aside>
+
+
+    <div class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>My Profile</h1>
+                <p>View your personal and account information.</p>
+            </div>
+
+            <div class="profile">
+                <span class="badge">Patient</span>
+            </div>
+
+        </header>
+
+
+        <div class="profile-container">
+
+            <section class="profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+                        <span id="profileInitial">P</span>
+                    </div>
+
+                    <div>
+                        <h2 id="profileName">Loading...</h2>
+                        <p>Patient</p>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-details">
+
+                    <div class="profile-field">
+                        <span>Full Name</span>
+                        <strong id="fullname">-</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Email Address</span>
+                        <strong id="email">-</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Phone Number</span>
+                        <strong id="phoneNumber">-</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Username</span>
+                        <strong id="username">-</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Role</span>
+                        <strong id="role">Patient</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+    <script src="js/patientProfile.js"></script>
+    <script src="js/logout.js"></script>
+
+
+</body>
+
+</html>

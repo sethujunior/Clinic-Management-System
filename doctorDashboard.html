@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediClinic | Doctor Dashboard</title>
+  <link rel="stylesheet" href="css/doctorDashboard.css">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>MediClinic</h2>
+    </div>
+
+    <ul>
+      <li class="active">
+        <a href="doctorDashboard.html">Dashboard</a>
+      </li>
+
+      <li>
+        <a href="doctorAppointments.html">My Appointments</a>
+      </li>
+
+      <li>
+        <a href="doctorPatient.html">My Patients</a>
+      </li>
+
+      <li>
+        <a href="doctorPrescriptions.html">Prescriptions</a>
+      </li>
+
+      <li>
+        <a href="doctorMedication.html">Medication</a>
+      </li>
+    </ul>
+
+    <a href="#" class="logout" onclick="logout(); return false;">
+      Logout
+    </a>
+
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+
+      <div>
+        <h1>Doctor Dashboard</h1>
+        <p>Manage your appointments, patients and prescriptions.</p>
+      </div>
+
+      <div class="profile">
+        <span class="badge">Doctor</span>
+      </div>
+
+    </header>
+
+    <div class="page-content">
+
+      <section class="welcome-card">
+
+        <div>
+          <h2>
+            Welcome Back,
+            <span id="doctorName">Doctor</span>!
+          </h2>
+
+          <span>
+            Manage your patients and appointments from one place.
+          </span>
+        </div>
+
+        <div class="today">
+          <strong id="todayAppointmentCount">0</strong>
+          <p>Appointments Today</p>
+        </div>
+
+      </section>
+
+
+      <!-- STATISTICS -->
+
+      <section class="stats">
+
+        <div class="stat-card">
+          <div>
+            <h2 id="todayAppointmentsStat">0</h2>
+            <p>Today's Appointments</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <h2 id="totalPatientsStat">0</h2>
+            <p>Total Patients</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <h2 id="prescriptionsStat">0</h2>
+            <p>Prescriptions Issued</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <h2 id="pendingReviewsStat">0</h2>
+            <p>Pending Appointments</p>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- TWO COLUMNS -->
+
+      <div class="dashboard-grid">
+
+
+        <!-- UPCOMING APPOINTMENTS -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>Upcoming Appointments</h2>
+            <a href="doctorAppointments.html">View All</a>
+          </div>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Reason</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="upcomingAppointments">
+            </tbody>
+
+          </table>
+
+        </section>
+
+
+        <!-- RECENT PRESCRIPTIONS -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>Recent Prescriptions</h2>
+            <a href="doctorPrescriptions.html">View All</a>
+          </div>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Medication</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody id="recentPrescriptions">
+            </tbody>
+
+          </table>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/doctorDashboard.js"></script>
+  <script src="js/logout.js"></script>
+
+</body>
+
+</html>

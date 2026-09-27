@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediClinic – Sign In</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+
+<body>
+
+  <div class="card">
+    <h1 class="card-title">MediClinic</h1>
+
+    <p class="card-sub">
+      Sign in to manage your appointments
+    </p>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="email">Username</label>
+
+        <input type="text" id="username" autocomplete="username" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+
+        <input type="password" id="password" autocomplete="current-password" required />
+      </div>
+
+      <button type="submit" class="btn-primary">
+        Sign in
+      </button>
+      <p id="loginMessage"></p>
+
+    </form>
+
+    <p class="card-footer">
+      New patient?
+      <a href="Register.html">Create an account</a> 
+    </p>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/Login.js"></script>
+
+</body>
+
+</html>

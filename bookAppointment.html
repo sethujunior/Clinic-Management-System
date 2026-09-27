@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediClinic - Book Appointment</title>
+  <link rel="stylesheet" href="css/booking.css">
+
+
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>MediClinic</h2>
+    </div>
+
+    <ul>
+      <li><a href="patientDashboard.html">Dashboard</a></li>
+      <li class="active"><a href="bookAppointment.html">Book Appointment</a></li>
+      <li><a href="myAppointments.html">My Appointments</a></li>
+      <li><a href="prescriptions.html">Prescriptions</a></li>
+      <li><a href="patientProfile.html">My Profile</a></li>
+    </ul>
+
+    <a href="#" class="logout" onclick="logout(); return false;">
+      Logout
+    </a>
+  </aside>
+  <div class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Book Appointment</h1>
+        <p>Schedule an appointment with one of our doctors.</p>
+      </div>
+      <span class="badge">Patient</span>
+    </header>
+
+    <div class="booking-container">
+      <div class="booking-card">
+        <h2>Appointment Details</h2>
+        <div class="field">
+          <label>Select Doctor</label>
+          <select id="doctor" required>
+            <option value="">Select Doctor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Appointment Date</label>
+          <input type="date" id="appointmentDate" required>
+        </div>
+
+        <div class="field">
+          <label>Available Time Slots</label>
+          <div class="time-slots">
+            <button type="button" class="time-btn" data-time="09:00">
+              09:00
+            </button>
+            <button type="button" class="time-btn" data-time="09:30">
+              09:30
+            </button>
+            <button type="button" class="time-btn" data-time="10:00">
+              10:00
+            </button>
+            <button type="button" class="time-btn" data-time="10:30">
+              10:30
+            </button>
+            <button type="button" class="time-btn" data-time="11:00">
+              11:00
+            </button>
+            <button type="button" class="time-btn" data-time="11:30">
+              11:30
+            </button>
+            <button type="button" class="time-btn" data-time="14:00">
+              14:00
+            </button>
+            <button type="button" class="time-btn" data-time="14:30">
+              14:30
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Reason for Visit</label>
+          <textarea id="description" rows="5" placeholder="Describe your symptoms..." required></textarea>
+        </div>
+
+        <button type="button" class="book-btn" id="bookAppointmentBtn">
+          Confirm Appointment
+        </button>
+
+      </div>
+
+      <div class="summary-card">
+        <h2>Appointment Summary</h2>
+        <div class="summary-item">
+          <strong>Doctor</strong>
+          <p id="summaryDoctor">Not Selected</p>
+        </div>
+        <div class="summary-item">
+          <strong>Date</strong>
+          <p id="summaryDate">Not Selected</p>
+        </div>
+
+        <div class="summary-item">
+          <strong>Time</strong>
+          <p id="summaryTime">Not Selected</p>
+        </div>
+
+        <div class="summary-item">
+          <strong>Status</strong>
+          <span class="pending">Pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/booking.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+
+</html>

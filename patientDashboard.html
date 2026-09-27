@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediClinic | Patient Dashboard</title>
+
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/patient.css">
+
+
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>MediClinic</h2>
+    </div>
+    <ul>
+      <li class="active">
+        Dashboard
+      </li>
+      <li>
+        <a href="bookAppointment.html">
+          Book Appointment
+        </a>
+      </li>
+      <li>
+        <a href="myAppointments.html">
+          My Appointments
+        </a>
+      </li>
+      <li>
+        <a href="prescriptions.html">
+          Prescriptions
+        </a>
+      </li>
+      <li>
+        <a href="patientProfile.html">
+          My Profile
+        </a>
+      </li>
+    </ul>
+
+
+    <a href="#" class="logout" onclick="logout(); return false;">
+      Logout
+    </a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1>Welcome Back, <span id="patientName">Patient</span>!</h1>
+        <p>Manage your healthcare from one place.</p>
+
+      </div>
+
+      <div class="profile">
+        <span class="badge">
+          Patient
+        </span>
+      </div>
+    </header>
+
+    <!-- DASHBOARD CARDS -->
+    <section class="stats">
+      <div class="stat-card">
+        <h2 id="upcomingCount">0</h2>
+        <p>Upcoming Appointments</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="doctorsVisitedCount">0</h2>
+        <p>Doctors Visited</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="prescriptionsCount">0</h2>
+        <p>Prescriptions</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="totalVisitsCount">0</h2>
+        <p>Total Visits</p>
+      </div>
+    </section>
+
+    <!-- UPCOMING APPOINTMENT -->
+
+    <section class="card">
+      <h2>Upcoming Appointment</h2>
+      <div class="appointment">
+
+        <div>
+          <h3 id="upcomingDoctor">No upcoming appointment</h3>
+        </div>
+
+        <div>
+          <strong id="upcomingDate">-</strong>
+          <p id="upcomingTime">-</p>
+        </div>
+
+        <span id="upcomingStatus" class="status">
+          -
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- RECENT APPOINTMENTS -->
+
+    <section class="card">
+      <h2>Recent Appointments</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="recentAppointments">
+
+        </tbody>
+      </table>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="card">
+
+      <h2>Quick Actions</h2>
+
+      <div class="quick-actions">
+
+        <a href="bookAppointment.html">
+          Book Appointment
+        </a>
+
+        <a href="myAppointments.html">
+          View Appointments
+        </a>
+
+        <a href="prescriptions.html">
+          Prescriptions
+        </a>
+
+        <a href="patientProfile.html">
+          Update Profile
+        </a>
+      </div>
+    </section>
+
+  </div>
+  <script src="js/logout.js"></script>
+  <script src="js/patientDashboard.js"></script>
+
+</body>
+
+</html>
