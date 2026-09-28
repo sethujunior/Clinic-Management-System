@@ -57,7 +57,7 @@
 
             <div>
                 <h1>My Profile</h1>
-                <p>View your personal and account information.</p>
+                <p>View and manage your personal information.</p>
             </div>
 
             <div class="profile">
@@ -114,14 +114,81 @@
 
                 </div>
 
+                <div class="profile-actions">
+                    <button class="edit-profile-btn" onclick="openEditModal()">
+                        Edit Profile
+                    </button>
+                </div>
+
             </section>
 
         </div>
 
     </div>
+
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+
+            <form id="editProfileForm">
+
+                <div class="form-group">
+                    <label for="editFullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="editFullname"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="editEmail"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editPhoneNumber">Phone Number</label>
+                    <input
+                        type="text"
+                        id="editPhoneNumber"
+                        required>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeEditModal()">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
     <script src="js/patientProfile.js"></script>
     <script src="js/logout.js"></script>
-
 
 </body>
 

@@ -1,7 +1,17 @@
 const API_URL = "http://localhost:8080";
 
+let currentPatient = null;
+let currentUser = null;
+
+
 document.addEventListener("DOMContentLoaded", function () {
+
     loadPatientProfile();
+
+    document
+        .getElementById("editProfileForm")
+        .addEventListener("submit", updatePatientProfile);
+
 });
 
 
@@ -22,11 +32,11 @@ async function loadPatientProfile() {
         }
 
 
-        const user =
+        currentUser =
             JSON.parse(storedUser);
 
 
-        if (!user.userID) {
+        if (!currentUser.userID) {
 
             throw new Error(
                 "Logged-in user ID was not found."
@@ -37,7 +47,7 @@ async function loadPatientProfile() {
 
         const response =
             await fetch(
-                `${API_URL}/patients/user/${user.userID}`
+                `${API_URL}/patients/user/${currentUser.userID}`
             );
 
 
@@ -50,19 +60,19 @@ async function loadPatientProfile() {
         }
 
 
-        const patient =
+        currentPatient =
             await response.json();
 
 
         console.log(
             "Patient profile:",
-            patient
+            currentPatient
         );
 
 
         displayProfile(
-            patient,
-            user
+            currentPatient,
+            currentUser
         );
 
 
@@ -126,5 +136,159 @@ function displayProfile(patient, user) {
         "profileInitial"
     ).textContent =
         initial;
+
+}
+
+
+function openEditModal() {
+
+    if (!currentPatient) {
+        return;
+    }
+
+
+    document.getElementById(
+        "editFullname"
+    ).value =
+        currentPatient.fullname || "";
+
+
+    document.getElementById(
+        "editEmail"
+    ).value =
+        currentPatient.email || "";
+
+
+    document.getElementById(
+        "editPhoneNumber"
+    ).value =
+        currentPatient.phoneNumber || "";
+
+
+    document.getElementById(
+        "editModal"
+    ).classList.add("show");
+
+}
+
+
+function closeEditModal() {
+
+    document.getElementById(
+        "editModal"
+    ).classList.remove("show");
+
+}
+
+
+async function updatePatientProfile(event) {
+
+    event.preventDefault();
+
+
+    if (!currentPatient) {
+        return;
+    }
+
+
+    const fullname =
+        document.getElementById(
+            "editFullname"
+        ).value.trim();
+
+
+    const email =
+        document.getElementById(
+            "editEmail"
+        ).value.trim();
+
+
+    const phoneNumber =
+        document.getElementById(
+            "editPhoneNumber"
+        ).value.trim();
+
+
+    if (!fullname || !email || !phoneNumber) {
+
+        alert(
+            "Please complete all fields."
+        );
+
+        return;
+    }
+
+
+    const updatedPatient = {
+
+        ...currentPatient,
+
+        fullname: fullname,
+        email: email,
+        phoneNumber: phoneNumber
+
+    };
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/patients/update`,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify(
+                        updatedPatient
+                    )
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Could not update patient: ${response.status}`
+            );
+
+        }
+
+
+        currentPatient =
+            await response.json();
+
+
+        displayProfile(
+            currentPatient,
+            currentUser
+        );
+
+
+        closeEditModal();
+
+
+        alert(
+            "Profile updated successfully."
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Error updating patient profile:",
+            error
+        );
+
+
+        alert(
+            "Could not update profile."
+        );
+
+    }
 
 }
