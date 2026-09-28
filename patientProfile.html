@@ -119,6 +119,13 @@
                         Edit Profile
                     </button>
                 </div>
+                <div class="danger-zone">
+                    <button class="delete-account-btn" onclick="deleteAccount()">
+                        Delete Account
+                    </button>
+
+                </div>
+
 
             </section>
 
@@ -141,40 +148,26 @@
 
                 <div class="form-group">
                     <label for="editFullname">Full Name</label>
-                    <input
-                        type="text"
-                        id="editFullname"
-                        required>
+                    <input type="text" id="editFullname" required>
                 </div>
 
                 <div class="form-group">
                     <label for="editEmail">Email Address</label>
-                    <input
-                        type="email"
-                        id="editEmail"
-                        required>
+                    <input type="email" id="editEmail" required>
                 </div>
 
                 <div class="form-group">
                     <label for="editPhoneNumber">Phone Number</label>
-                    <input
-                        type="text"
-                        id="editPhoneNumber"
-                        required>
+                    <input type="text" id="editPhoneNumber" required>
                 </div>
 
                 <div class="modal-actions">
 
-                    <button
-                        type="button"
-                        class="cancel-btn"
-                        onclick="closeEditModal()">
+                    <button type="button" class="cancel-btn" onclick="closeEditModal()">
                         Cancel
                     </button>
 
-                    <button
-                        type="submit"
-                        class="save-btn">
+                    <button type="submit" class="save-btn">
                         Save Changes
                     </button>
 

@@ -290,5 +290,88 @@ async function updatePatientProfile(event) {
         );
 
     }
+}
+async function deleteAccount() {
+
+    if (!currentPatient) {
+
+        alert("Patient information could not be found.");
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to delete your account?\n\n" +
+            "This action cannot be undone."
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/patients/delete/${currentPatient.patientID}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Delete failed: ${response.status}`
+            );
+
+        }
+
+
+        const deleted =
+            await response.json();
+
+
+        if (!deleted) {
+
+            alert(
+                "Your account cannot be deleted because it has appointment records."
+            );
+
+            return;
+        }
+
+
+        alert(
+            "Your account has been deleted successfully."
+        );
+
+
+        localStorage.removeItem("user");
+        sessionStorage.clear();
+
+
+        window.location.href =
+            "SignIn.html";
+
+
+    } catch (error) {
+
+        console.error(
+            "Error deleting account:",
+            error
+        );
+
+
+        alert(
+            "Could not delete your account."
+        );
+
+    }
 
 }
