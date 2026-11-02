@@ -119,6 +119,13 @@
                         Edit Profile
                     </button>
                 </div>
+                <div class="account-section">
+
+                    <button class="change-password-btn" onclick="openPasswordModal()">
+                        Change Password
+                    </button>
+
+                </div>
                 <div class="danger-zone">
                     <button class="delete-account-btn" onclick="deleteAccount()">
                         Delete Account
@@ -169,6 +176,70 @@
 
                     <button type="submit" class="save-btn">
                         Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    <!-- CHANGE PASSWORD MODAL -->
+    <div id="passwordModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Change Password</h2>
+
+                <button class="close-btn" onclick="closePasswordModal()">
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="changePasswordForm">
+
+                <div class="form-group">
+
+                    <label for="currentPassword">
+                        Current Password
+                    </label>
+
+                    <input type="password" id="currentPassword" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="newPassword">
+                        New Password
+                    </label>
+
+                    <input type="password" id="newPassword" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm New Password
+                    </label>
+
+                    <input type="password" id="confirmPassword" required>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-btn" onclick="closePasswordModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Change Password
                     </button>
 
                 </div>

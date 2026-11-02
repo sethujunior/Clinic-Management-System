@@ -12,6 +12,10 @@ document.addEventListener("DOMContentLoaded", function () {
         .getElementById("editProfileForm")
         .addEventListener("submit", updatePatientProfile);
 
+    document
+        .getElementById("changePasswordForm")
+        .addEventListener("submit", changePassword);
+
 });
 
 
@@ -370,6 +374,174 @@ async function deleteAccount() {
 
         alert(
             "Could not delete your account."
+        );
+
+    }
+
+}
+function openPasswordModal() {
+
+    document.getElementById(
+        "changePasswordForm"
+    ).reset();
+
+    document.getElementById(
+        "passwordModal"
+    ).classList.add("show");
+
+}
+
+
+function closePasswordModal() {
+
+    document.getElementById(
+        "passwordModal"
+    ).classList.remove("show");
+
+}
+
+
+async function changePassword(event) {
+
+    event.preventDefault();
+
+
+    const currentPassword =
+        document.getElementById(
+            "currentPassword"
+        ).value;
+
+
+    const newPassword =
+        document.getElementById(
+            "newPassword"
+        ).value;
+
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPassword"
+        ).value;
+
+
+    if (!currentPassword ||
+        !newPassword ||
+        !confirmPassword) {
+
+        alert("Please complete all password fields.");
+        return;
+
+    }
+
+
+    if (currentPassword !== currentUser.password) {
+
+        alert("Current password is incorrect.");
+        return;
+
+    }
+
+
+    if (newPassword !== confirmPassword) {
+
+        alert("New passwords do not match.");
+        return;
+
+    }
+
+
+    if (newPassword.length < 6) {
+
+        alert(
+            "New password must contain at least 6 characters."
+        );
+
+        return;
+
+    }
+
+
+    if (newPassword === currentPassword) {
+
+        alert(
+            "New password must be different from your current password."
+        );
+
+        return;
+
+    }
+
+
+    const updatedUser = {
+
+        userID: currentUser.userID,
+        username: currentUser.username,
+        password: newPassword,
+        role: currentUser.role
+
+    };
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/users/update`,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify(
+                        updatedUser
+                    )
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Password update failed: ${response.status}`
+            );
+
+        }
+
+
+        const user =
+            await response.json();
+
+
+        currentUser = user;
+
+
+        localStorage.setItem(
+            "user",
+            JSON.stringify(user)
+        );
+
+
+        closePasswordModal();
+
+
+        alert(
+            "Password changed successfully."
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Error changing password:",
+            error
+        );
+
+
+        alert(
+            "Could not change password."
         );
 
     }

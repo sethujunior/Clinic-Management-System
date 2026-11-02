@@ -131,6 +131,7 @@ registerButton.addEventListener("click", async function () {
             "successMessage",
             "Account created successfully! Please sign in."
         );
+        console.log("Account created successfully! Please sign in.");
 
         window.location.href = "SignIn.html";
 
